@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sustainable Hub | ASB</title>
+    <style>
+        body { font-family: sans-serif; background: #f0f7f4; padding: 20px; color: #1b4332; }
+        .item-card { background: white; padding: 15px; border-radius: 12px; margin-bottom: 12px; border-left: 5px solid #40916c; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .type { font-weight: bold; font-size: 1.1rem; }
+        .material { color: #2d6a4f; font-size: 0.9rem; font-weight: 600; }
+        .age { color: #666; font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+    <h2 style="text-align:center">Live Inventory Catalog</h2>
+    <div id="catalog-list">Loading...</div>
+
+    <script>
+        // Use your Web App URL here
+        const API_URL = "https://script.google.com/macros/s/AKfycbwEM_KCYeiLm9CxGnAG-kHfMAez2LuzFtQ8GgJInI5_M1Oq6ykaStKT26QcaydenPao/exec";
+
+        async function loadData() {
+            try {
+                const response = await fetch(API_URL);
+                const data = await response.json();
+                const listDiv = document.getElementById('catalog-list');
+                listDiv.innerHTML = "";
+
+                if (data.length === 0) {
+                    listDiv.innerHTML = "No items donated yet.";
+                    return;
+                }
+
+                data.forEach(item => {
+                    listDiv.innerHTML += `
+                        <div class="item-card">
+                            <div class="type">${item.type}</div>
+                            <div class="material">Material: ${item.station}</div>
+                            <div class="age">Age: ${item.age}</div>
+                        </div>`;
+                });
+            } catch (e) {
+                document.getElementById('catalog-list').innerText = "Connection Error.";
+            }
+        }
+        window.onload = loadData;
+    </script>
+</body>
+</html>
